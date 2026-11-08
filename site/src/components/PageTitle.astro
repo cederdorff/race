@@ -1,0 +1,61 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { Icon } from '@astrojs/starlight/components';
+
+const { context, note, source, starter = [], solution = [], inline } = Astro.locals.starlightRoute.entry.data;
+const hasMeta = source || starter.length || solution.length || inline;
+---
+
+{context && <p class="page-context">{context}</p>}
+<Default />
+{note && <p class="page-note">{note}</p>}
+{
+	hasMeta && (
+		<dl class="page-meta">
+			{starter.length > 0 && (
+				<div>
+					<dt>Starter</dt>
+					<dd>
+						{starter.map((l) =>
+							l.url ? (
+								<a class="chip" href={l.url}>
+									{l.label}
+								</a>
+							) : (
+								<span class="chip chip-text">{l.label}</span>
+							),
+						)}
+					</dd>
+				</div>
+			)}
+			{(solution.length > 0 || inline) && (
+				<div>
+					<dt>Løsning</dt>
+					<dd>
+						{solution.map((l) =>
+							l.url ? (
+								<a class="chip chip-solution" href={l.url}>
+									{l.label}
+								</a>
+							) : (
+								<span class="chip chip-text">{l.label}</span>
+							),
+						)}
+						{inline && <span class="chip chip-text">Løsningsforslag i opgaven</span>}
+					</dd>
+				</div>
+			)}
+			{source && (
+				<div>
+					<dt>Kilde</dt>
+					<dd>
+						<a class="chip chip-source" href={source.url}>
+							<Icon name="github" size="0.95em" />
+							{source.repo}/{source.path}
+						</a>
+					</dd>
+				</div>
+			)}
+		</dl>
+	)
+}

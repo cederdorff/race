@@ -1,0 +1,24 @@
+---
+import site from '../generated/site.json';
+
+interface Props {
+	/** "aktiv" viser aktive forløb, "tidligere" resten. */
+	status: 'aktiv' | 'tidligere';
+}
+
+const { status } = Astro.props;
+const list = site.forloeb.filter((f) => (status === 'aktiv' ? f.status === 'aktiv' : f.status !== 'aktiv'));
+---
+
+<div class:list={['course-grid', status]}>
+	{
+		list.map((f) => (
+			<a class="course-card" href={f.url}>
+				<span class="course-period">{f.period}</span>
+				<span class="course-title">{f.title}</span>
+				{status === 'aktiv' && <span class="course-desc">{f.description}</span>}
+				<span class="course-count">{f.pages} sider</span>
+			</a>
+		))
+	}
+</div>

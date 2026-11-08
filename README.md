@@ -2,6 +2,8 @@
 
 Overblik over Rasmus Cederdorffs (RACE) repositories til undervisning, opgaver og øvelser på EAAA. Oversigten viser, hvor markdown-opgaverne ligger, og hvad hvert repo bruges til.
 
+> **Til studerende:** Alt materialet kan læses på **[cederdorff.com/race](https://cederdorff.com/race/)** med søgning og menu per forløb. Sitet bygges hver nat ud fra [`site/sources.yml`](site/sources.yml). Se [`site/README.md`](site/README.md).
+
 *Opdateret 07-10-2026. Oversigten er lavet ved at scanne alle `cederdorff/*`-repos for markdown-filer.*
 
 > **Alle markdown-filer:** [`markdown-filer.md`](markdown-filer.md) er en komplet liste over alle `.md`-filer i dine repos med links og titler. Den genereres med `python3 scripts/generate-markdown-index.py` (henter repo-listen fra GitHub og kloner overfladisk). Denne README er den håndskrevne oversigt over kurser og opgaver.

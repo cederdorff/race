@@ -1,0 +1,35 @@
+---
+title: RACE · Undervisning
+description: Opgaver, guides, lektioner og slides fra Rasmus Cederdorffs (RACE) undervisning på EAAA. Samlet ét sted.
+template: splash
+hero:
+  title: Alt materialet fra undervisningen, samlet ét sted
+  tagline: Opgaver, guides, lektioner og slides fra RACE's forløb på Erhvervsakademi Aarhus. Brug søgningen øverst, eller vælg dit forløb nedenfor.
+  actions:
+    - text: WU-E26A · Webudvikling
+      link: /race/wu-e26a/
+      icon: right-arrow
+    - text: MDU-E25IXD · Interaction Design
+      link: /race/mdu-e25ixd/
+      icon: right-arrow
+      variant: secondary
+---
+
+import CourseCards from '../../components/CourseCards.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+## Aktive forløb
+
+<CourseCards status="aktiv" />
+
+## Slå op
+
+<CardGrid>
+	<LinkCard title="Guides" description="GitHub Pages, Git-samarbejde, Supabase, Figma og værktøjer." href="/race/guides/" />
+	<LinkCard title="Slides" description="Slides fra de aktive forløb og PDF-slides fra tidligere forløb." href="/race/slides/" />
+	<LinkCard title="Kode og repos" description="Starter-templates og alle offentlige repos med kode fra undervisningen." href="/race/repos/" />
+</CardGrid>
+
+## Tidligere forløb
+
+<CourseCards status="tidligere" />

@@ -1,0 +1,482 @@
+# Indholdet på sitet.
+#
+# scripts/sync.mjs læser filen, henter markdown fra repos og genererer sider i
+# src/content/docs/. Kør `npm run sync` efter ændringer.
+#
+# Felter for en side (en post under `pages`):
+#   src:         "repo/sti/til/fil.md". Glob-mønstre er tilladt, fx "wu-e26a/opgaver/*.md".
+#                Filer fra et mønster, som ikke allerede er nævnt, tilføjes automatisk
+#                (sorteret efter filnavn), så nye opgaver kommer med af sig selv.
+#   label:       Kort navn i menuen (ellers bruges første overskrift i filen).
+#   note:        Kort tekst under titlen på oversigtssiden, fx "Før øvelse 5".
+#   starter:     Links til det, man starter fra. Én URL eller en liste.
+#   solution:    Links til løsningen. Én URL eller en liste. Labels laves ud fra URL'en.
+#   inline:      true, hvis løsningsforslagene står i selve opgaven.
+# Felter for en sektion: id, title, pages, exclude (glob-mønstre), sort ("name" eller "date"),
+# collapsed (menuen er foldet sammen).
+
+owner: cederdorff
+
+forloeb:
+  # ───────────────────────────────────────────── Efterår 2026
+  - id: wu-e26a
+    title: WU-E26A · 1. semester Webudvikling
+    short: WU-E26A
+    period: Efterår 2026
+    status: aktiv
+    description: >-
+      Node, Express, EJS, REST API og React. Forløbene hedder AMAbot (uge 35–40),
+      Chatbot (uge 41–46) og Semesterprojekt (uge 47–51).
+    links:
+      - { label: Forløbet på GitHub, url: "https://github.com/cederdorff/wu-e26a" }
+      - { label: Slides, url: "https://cederdorff.com/wu-e26a/" }
+    sections:
+      - id: kom-i-gang
+        title: Kom i gang med Node og Express
+        intro: Opvarmning fra første gang. Lav dem før AMAbot-øvelse 1.
+        pages:
+          - src: wu-e26a/opgaver/hello-node.md
+          - src: wu-e26a/opgaver/hello-http-module.md
+            solution: https://github.com/cederdorff/hello-http-module
+          - src: wu-e26a/opgaver/hello-express.md
+            solution: https://github.com/cederdorff/node-express-todos-rest-api
+          - src: wu-e26a/opgaver/node-file-system.md
+            note: Ekstra øvelse
+          - src: wu-e26a/opgaver/express-users-posts-api.md
+
+      - id: amabot
+        title: AMAbot-øvelser
+        intro: >-
+          Dit eget projekt, som du bygger videre på hele forløbet. Løsningerne ligger som
+          solve-branches i node-express-ejs-client-server-app.
+        pages:
+          - src: wu-e26a/opgaver/express-ejs-formular.md
+            label: "1 · Din første server-renderede EJS-app"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-1-express-ejs-formular
+            inline: true
+          - src: wu-e26a/opgaver/express-ejs-formhaandtering-svarlogik.md
+            label: "2 · Formhåndtering, validering og svarlogik"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-2-express-ejs-formhaandtering-svarlogik
+            inline: true
+          - src: wu-e26a/opgaver/express-ejs-amabot.md
+            label: "3 · Server-renderet AMAbot"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-3-express-ejs-amabot
+            inline: true
+          - src: wu-e26a/opgaver/express-ejs-amabot-statistik.md
+            label: "4 · Scoring og statistik"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-4-express-ejs-amabot-statistik
+            inline: true
+          - src: wu-e26a/opgaver/javascript-oevelser-amabot.md
+            label: "4+ · JavaScript-øvelser til AMAbot"
+            note: Ekstra træning, hvis findAnswer() er svær at følge
+            inline: true
+          - src: wu-e26a/opgaver/express-ejs-amabot-persistens.md
+            label: "5 · Gem chathistorik i JSON"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-5-express-ejs-amabot-persistens
+            inline: true
+          - src: wu-e26a/opgaver/express-rest-api-amabot.md
+            label: "6 · AMAbotten som REST API"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-6-express-rest-api-amabot
+            inline: true
+          - src: wu-e26a/opgaver/express-rest-api-amabot-arkitektur.md
+            label: "7 · Routes og data-modul"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-7-express-rest-api-amabot-arkitektur
+            inline: true
+          - src: wu-e26a/opgaver/fetch-dom-amabot.md
+            label: "8 · Frontend med fetch og DOM"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-8-fetch-dom-amabot
+            inline: true
+          - src: wu-e26a/opgaver/express-rest-api-amabot-sikkerhed-og-fejlhaandtering.md
+            label: "9 · Sikkerhed og fejlhåndtering"
+            inline: true
+
+      - id: students
+        title: Students-opgaver
+        intro: Lav hver students-opgave før den AMAbot-øvelse, den hører til.
+        pages:
+          - src: wu-e26a/opgaver/express-ejs-json-students.md
+            label: "JSON: Studerende i en JSON-fil"
+            note: Før AMAbot-øvelse 5
+            solution: https://github.com/cederdorff/express-ejs-json-students
+          - src: wu-e26a/opgaver/express-rest-api-students.md
+            label: "REST API: Studerende med CRUD"
+            note: Før AMAbot-øvelse 6
+            solution: https://github.com/cederdorff/express-rest-api-students
+          - src: wu-e26a/opgaver/express-rest-api-arkitektur.md
+            label: "REST API: Arkitektur"
+            note: Før AMAbot-øvelse 7
+            solution:
+              - https://github.com/cederdorff/express-rest-api-students/tree/routes-split
+              - https://github.com/cederdorff/express-rest-api-students/tree/data-module
+              - https://github.com/cederdorff/express-rest-api-students/tree/filtering-sorting-pagination
+              - https://github.com/cederdorff/express-rest-api-students/tree/layered-architecture-optional
+          - src: wu-e26a/opgaver/express-rest-api-fejlhaandtering.md
+            label: "REST API: Fejlhåndtering"
+            note: Før AMAbot-øvelse 9
+            solution: https://github.com/cederdorff/express-rest-api-students/tree/error-handling
+
+      - id: chatbot
+        title: Chatbot-forløbet
+        intro: >-
+          Små projekter, hvor du øver et nyt emne, før du laver det tilsvarende step i
+          chatbot-tutorialen (github.com/bewildergeist/chatbot-react-postgres).
+        pages:
+          - src: wu-e26a/opgaver/react-supabase-auth.md
+            note: Før step 14
+          - src: wu-e26a/opgaver/react-supabase-auth-bearer-token.md
+            note: Før step 15
+          - src: wu-e26a/opgaver/chatbot-step-15-send-tokenet.md
+            note: Step 15 på dansk
+          - src: wu-e26a/opgaver/chatbot-step-16-tjek-tokenet.md
+            note: Step 16 på dansk
+          - src: wu-e26a/opgaver/chatbot-step-18-send-til-login.md
+            note: Step 18 på dansk, før step 17
+          - src: wu-e26a/opgaver/chatbot-step-17-kun-egne-traade.md
+            note: Step 17 på dansk
+          # Nye opgaver i mappen kommer med her automatisk.
+          - src: wu-e26a/opgaver/*.md
+        exclude: [wu-e26a/opgaver/README.md]
+
+      - id: lektioner
+        title: Lektioner
+        collapsed: true
+        pages:
+          - src: wu-e26a/undervisning/002-amabot-uge-35-40.md
+            label: "Forløb · AMAbot (uge 35–40)"
+          - src: wu-e26a/undervisning/028-chatbot-uge-41-46.md
+            label: "Forløb · Chatbot (uge 41–46)"
+          - src: wu-e26a/undervisning/061-semesterprojekt-uge-47-51.md
+            label: "Forløb · Semesterprojekt (uge 47–51)"
+          - src: wu-e26a/undervisning/*race*.md
+
+  - id: mdu-e25ixd
+    title: MDU-E25IXD · 3. semester Interaction Design
+    short: MDU-E25IXD
+    period: Efterår 2026
+    status: aktiv
+    description: >-
+      Product Optimization og Dynamic User Interface. Case 1 bygger på startprojektet
+      mellemrum, og eksempler til lektionerne ligger som branches i post-app-supabase.
+    links:
+      - { label: Forløbet på GitHub, url: "https://github.com/cederdorff/mdu-e25ixd" }
+      - { label: Slides, url: "https://cederdorff.com/mdu-e25ixd/slides/" }
+    sections:
+      - id: semesterstart
+        title: Semesterstart
+        pages:
+          - src: mdu-e25ixd/undervisning/semesterstart/*.md
+
+      - id: product-optimization
+        title: Product Optimization
+        pages:
+          - src: mdu-e25ixd/undervisning/product-optimization/race-01-*.md
+          - src: mdu-e25ixd/undervisning/product-optimization/race-02-*.md
+          - src: mdu-e25ixd/undervisning/product-optimization/js-concepts.md
+            note: Materiale til RACE 02
+          - src: mdu-e25ixd/undervisning/product-optimization/race-03-*.md
+          - src: mdu-e25ixd/undervisning/product-optimization/case-1-casebrief.md
+            starter: https://github.com/cederdorff/mellemrum
+            note: Casen afleveres, så der er ingen løsning
+          - src: mdu-e25ixd/undervisning/product-optimization/race-04-*.md
+            starter: https://github.com/cederdorff/mellemrum
+            solution:
+              - https://github.com/cederdorff/post-app-supabase/tree/refactor/architecture
+              - https://github.com/cederdorff/post-app-supabase/tree/refactor/react-styling
+              - https://github.com/cederdorff/post-app-supabase/tree/refactor/react-a11y
+          - src: mdu-e25ixd/undervisning/product-optimization/race-05-*.md
+            starter: https://github.com/cederdorff/mellemrum
+            solution:
+              - https://github.com/cederdorff/post-app-supabase
+              - https://github.com/cederdorff/post-app-supabase/tree/posts-with-duplicated-user-data
+              - https://github.com/cederdorff/post-app-supabase/tree/posts-and-users
+          - src: mdu-e25ixd/undervisning/product-optimization/race-06-*.md
+            starter: https://github.com/cederdorff/mellemrum
+            solution:
+              - https://github.com/cederdorff/post-app-supabase/tree/posts-and-users
+              - https://github.com/cederdorff/post-app-supabase/tree/feature/select-post-user
+              - https://github.com/cederdorff/post-app-supabase/tree/feature/performance-examples
+          - src: mdu-e25ixd/undervisning/product-optimization/race-07-*.md
+          - src: mdu-e25ixd/undervisning/product-optimization/*.md
+
+      - id: dynamic-user-interface
+        title: Dynamic User Interface
+        sort: date
+        pages:
+          - src: mdu-e25ixd/undervisning/dynamic-user-interface/*.md
+        exclude:
+          - mdu-e25ixd/undervisning/dynamic-user-interface/planlaegning.md
+
+  # ───────────────────────────────────────────── Forår 2026
+  - id: interactive-design
+    title: Interactive Design and Development
+    short: Figma til React
+    period: Forår 2026
+    description: Fra Figma til React, komponenter, Motion, touch-gestures og webcam-styrede spil.
+    links:
+      - { label: Forløbet på GitHub, url: "https://github.com/cederdorff/figma-to-react" }
+    sections:
+      - id: lektioner
+        title: Lektioner
+        sort: date
+        collapsed: true
+        pages:
+          - src: figma-to-react/lessons/overview.md
+            label: Oversigt over lektionerne
+          - src: figma-to-react/lessons/*.md
+      - id: opgaver
+        title: Opgaver
+        pages:
+          - src: react-vite-page-layout/docs/EXERCISE_GUIDE.md
+            label: React Page Layout with Components
+            starter: Ny Vite-app. Starterkoden står i guiden
+            solution:
+              - https://github.com/cederdorff/react-vite-page-layout
+              - { label: Demo, url: "https://cederdorff.com/react-vite-page-layout/" }
+          - src: codeagram/docs/EXERCISE_GUIDE.md
+            label: Codeagram Feed with React Components
+            starter: Ny Vite-app. Starterkoden står i guiden
+            solution:
+              - https://github.com/cederdorff/codeagram
+              - https://github.com/cederdorff/codeagram/tree/full-crud
+              - https://github.com/cederdorff/codeagram/tree/motion-gestures
+          - src: webcam-ui/README.md
+            label: "Exercise 1 · Hand Puck"
+            starter: https://github.com/cederdorff/webcam-ui
+          - src: hand-catch-game/README.md
+            label: "Exercise 2 · Hand Catch Game"
+            starter: https://github.com/cederdorff/webcam-ui
+            solution:
+              - https://github.com/cederdorff/hand-catch-game
+              - https://github.com/cederdorff/webcam-ui/tree/game-hand-catch
+          - src: air-juggler-game/IMPLEMENTATION_GUIDE.md
+            label: "Exercise 3 · Air Juggler V1"
+            starter: https://github.com/cederdorff/webcam-ui
+            solution: https://github.com/cederdorff/air-juggler-game
+          - src: webcam-controlled-game/README.md
+            label: "Showcase · Air Juggler V2"
+            starter: https://github.com/cederdorff/webcam-controlled-game
+      - id: guides
+        title: Guides
+        pages:
+          - src: figma-to-react/guides/tool-setup-guide.md
+            starter: https://github.com/cederdorff/project-template
+          - src: figma-to-react/guides/*.md
+
+  - id: web-app-supabase
+    title: Web App · Supabase
+    short: Supabase
+    period: Forår 2026
+    description: REST API, React og Supabase. Lektioner og øvelser til RACE 8–11.
+    links:
+      - { label: Forløbet på GitHub, url: "https://github.com/cederdorff/web-app-supabase" }
+    sections:
+      - id: kom-i-gang
+        title: Kom i gang
+        pages:
+          - src: web-app-supabase/README.md
+            label: Kom i gang med Supabase (Products)
+      - id: lektioner
+        title: Lektioner
+        pages:
+          - src: web-app-supabase/_lessons/*.md
+      - id: opgaver
+        title: Opgaver
+        pages:
+          - src: react-supabase-users/README.md
+            label: "RACE 8 · Kom i gang med Supabase (Users)"
+            solution:
+              - https://github.com/cederdorff/react-supabase-users
+              - https://github.com/cederdorff/react-supabase-users/tree/react-router
+          - src: web-app-supabase/_exercises/race-9-oevelse-thunderclient-til-react.md
+            label: "RACE 9 · Fra Thunder Client til React"
+            starter: https://github.com/cederdorff/react-supabase-products-template
+            solution: https://github.com/cederdorff/react-supabase-products
+            inline: true
+          - src: web-app-supabase/_exercises/race-10-oevelse-post-app-forms-and-crud.md
+            label: "RACE 10 · Post App med Forms og CRUD"
+            starter: https://github.com/cederdorff/post-app-supabase-template
+            solution:
+              - https://github.com/cederdorff/post-app-supabase
+              - https://github.com/cederdorff/post-app-supabase/tree/opgave-9-udvidede-losninger
+          - src: web-app-supabase/_exercises/*.md
+
+  - id: movie-app
+    title: JavaScript Movie App
+    short: Movie App
+    period: 4-dages forløb
+    description: Fire dage for begyndere. JavaScript, arrays, fetch, filtrering og GitHub Pages.
+    links:
+      - { label: Forløbet på GitHub, url: "https://github.com/cederdorff/js-movie-app" }
+    sections:
+      - id: opgaver
+        title: Opgaver
+        pages:
+          - src: js-movie-app/_exercises/emneoversigt.md
+            label: Emneoversigt
+          - src: js-movie-app/_exercises/movie-app-1.md
+            label: "Dag 1 · JS basics og klik-tæller"
+            starter: https://github.com/cederdorff/js-movie-app-template
+            solution: { label: "js-movie-app · _solutions/dag1", url: "https://github.com/cederdorff/js-movie-app/tree/main/_solutions/dag1" }
+          - src: js-movie-app/_exercises/movie-app-2.md
+            label: "Dag 2 · Arrays, loops og film-lister"
+            solution: { label: "js-movie-app · _solutions/dag2", url: "https://github.com/cederdorff/js-movie-app/tree/main/_solutions/dag2" }
+          - src: js-movie-app/_exercises/personer-liste-ekstraopgave-dag2.md
+            label: "Dag 2 ekstra · Personliste"
+            solution: { label: "js-movie-app · _solutions/dag2-ekstra-personliste", url: "https://github.com/cederdorff/js-movie-app/tree/main/_solutions/dag2-ekstra-personliste" }
+          - src: js-movie-app/_exercises/movie-app-3.md
+            label: "Dag 3 · Fetch, JSON og genre-filter"
+            solution: { label: "js-movie-app · _solutions/dag3", url: "https://github.com/cederdorff/js-movie-app/tree/main/_solutions/dag3" }
+          - src: js-movie-app/_exercises/movie-app-4.md
+            label: "Dag 4 · Søgning, sortering, dialog og GitHub Pages"
+            solution:
+              - { label: "js-movie-app · _solutions/dag4", url: "https://github.com/cederdorff/js-movie-app/tree/main/_solutions/dag4" }
+              - https://github.com/cederdorff/js-movie-app/tree/solution
+          - src: js-movie-app/_exercises/games-app-guide.md
+            label: "Games App · kom godt i gang"
+          - src: js-movie-app/_exercises/*.md
+      - id: lektioner
+        title: Lektionsplaner
+        collapsed: true
+        pages:
+          - src: js-movie-app/_lessons/*.md
+
+  # ───────────────────────────────────────────── Ældre
+  - id: aeldre
+    title: Ældre forløb (2024–2025)
+    short: Ældre forløb
+    period: 2024–2025
+    description: Opgaver fra tidligere semestre. De virker stadig som øvelser, men nogle værktøjer kan være ændret siden.
+    sections:
+      - id: react
+        title: React
+        pages:
+          - src: react-user-cards/components-props-and-states.md
+            label: "Props, State, useEffect og komponenter"
+            solution: { label: "react-user-cards · én branch per trin", url: "https://github.com/cederdorff/react-user-cards/branches/all" }
+          - src: post-app-with-firebase/_exercises/react-firebase-guide.md
+            label: React CRUD App med Firebase REST
+            starter:
+              - https://github.com/cederdorff/react-vite-spa
+              - https://github.com/cederdorff/post-app-with-firebase-template
+            solution: { label: "post-app-with-firebase · én branch per trin", url: "https://github.com/cederdorff/post-app-with-firebase/branches/all" }
+          - src: react-vite-spa/react-router-spa.md
+            label: Opret React SPA med Vite og React Router
+            solution: https://github.com/cederdorff/react-vite-spa
+          - src: react-vite-spa/deployment-collaboration.md
+            label: "React SPA · deployment og samarbejde"
+            starter: https://github.com/cederdorff/react-vite-spa
+      - id: nextjs
+        title: Next.js
+        pages:
+          - src: next-post-app-2025/next-post-app.md
+            label: Next.js Post App
+            starter: https://github.com/cederdorff/next-post-app-2025
+          - src: next-post-app-2025/tailwind-migration.md
+            label: Migrer til Tailwind
+            starter: https://github.com/cederdorff/next-post-app-2025
+            solution: https://github.com/cederdorff/next-post-app-2025/tree/tailwind-migration
+          - src: next-post-app-2025/typescript-migration.md
+            label: Implementer TypeScript
+            starter: https://github.com/cederdorff/next-post-app-2025
+            solution: https://github.com/cederdorff/next-post-app-2025/tree/typescript-migration
+      - id: node-express
+        title: Node og Express
+        pages:
+          - src: node-express-message-rest-api/node-express-message-rest-api.md
+            label: Node Express Message REST API
+            solution: { label: "node-express-message-rest-api · main + udvidelser som branches", url: "https://github.com/cederdorff/node-express-message-rest-api/branches/all" }
+          - src: node-express-ejs-client-server-app/_exercises/1_Building_a_Simple_Client_Server_App_with_Node_Express_EJS.md
+            label: "Express og EJS 1 · Simple Client-Server App"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-1_Building_a_Simple_Client_Server_App_with_Node_Express_EJS-md
+          - src: node-express-ejs-client-server-app/_exercises/2_Form_haandtering_og_svar_logik.md
+            label: "Express og EJS 2 · Formhåndtering og svarlogik"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-2_Form_haandtering_og_svar_logik-md
+          - src: node-express-ejs-client-server-app/_exercises/3_Chatbot_med_Express_og_EJS.md
+            label: "Express og EJS 3 · Chatbot med Express og EJS"
+            solution: https://github.com/cederdorff/node-express-ejs-client-server-app/tree/solve-3_Chatbot_med_Express_og_EJS-md
+          - src: node-express-ejs-client-server-app/_exercises/4_Chat_logik_med_arrays_objekter.md
+            label: "Express og EJS 4 · Chatlogik med arrays og objekter"
+      - id: portfolio
+        title: Portfolio
+        pages:
+          - src: username.github.io/README.md
+            label: Portfolio med username.github.io
+            starter: https://github.com/cederdorff/username.github.io
+
+# Vejledninger, som flere forløb bruger. Vises under "Guides".
+guides:
+  - src: react-router-spa/docs/template-to-github-pages-setup.md
+  - src: react-router-spa/docs/github-pages-setup-without-template.md
+  - src: react-router-spa/docs/collaboration-guide.md
+  - src: react-router-supabase/docs/checklist-github-pages-supabase.md
+  - src: react-router-supabase/docs/supabase-setup.md
+  - src: post-app-supabase/docs/supabase-keep-alive.md
+  - src: mdu-e25ixd/undervisning/product-optimization/guide-eget-domaene-github-pages.md
+  - src: react-router-spa/docs/git-github-slides-master.md
+    label: Git og GitHub (slides som tekst)
+  - src: react-router-spa/docs/git-github-slides-master-speaker-notes.md
+    label: Git og GitHub (speaker notes)
+
+# Slide-sites (Reveal.js). Sync-scriptet læser deres index-side og lister de enkelte decks.
+slideSites:
+  - title: WU-E26A · 1. semester Webudvikling
+    url: https://cederdorff.com/wu-e26a/
+  - title: MDU-E25IXD · 3. semester Interaction Design
+    url: https://cederdorff.com/mdu-e25ixd/slides/
+
+# PDF-slides i dette repo (slides/). Alle PDF'er listes automatisk. Her kan titler rettes.
+slideTitles:
+  api-and-rest: API og REST
+  authentication-and-authorization: Authentication og authorization
+  bachelor-kick-off: Bachelor kick-off
+  bau-intro: BAU intro
+  cookies-and-sessions: Cookies og sessions
+  databases-nosql-mongodb: Databaser, NoSQL og MongoDB
+  digitale-uddannelser-pressalit: Digitale uddannelser (Pressalit)
+  exam-prep-extracurricular-programming: Eksamensforberedelse, ekstra programmering
+  fetch-json-crud-rest: Fetch, JSON, CRUD og REST
+  firebase-crud-rest: Firebase CRUD og REST
+  git-github-and-source-control: Git, GitHub og source control
+  git-github-github-desktop: Git, GitHub og GitHub Desktop
+  github-copilot-vibe-code: GitHub Copilot og vibe coding
+  hackathen-kick-off-AAK: Hackathon kick-off (AAK)
+  hackathon-1-1: Hackathon 1.1
+  hackathon-1-4: Hackathon 1.4
+  hackathon-digital-citizenship: Hackathon, Digital Citizenship
+  hackathon-solutions: Hackathon solutions
+  headless-cms: Headless CMS
+  javascript-1-semester: JavaScript, 1. semester
+  js-and-dom-manipulation: JavaScript og DOM-manipulation
+  js-concepts: JavaScript-koncepter
+  kandidatportal: Kandidatportal
+  modern-javascript: Moderne JavaScript
+  node-express: Node og Express
+  passwords-and-authentication: Passwords og authentication
+  pba-web: PBA Web
+  pwa: Progressive Web Apps
+  race-11-bufferdag-filter-sort: RACE 11 · Bufferdag, filter og sort
+  remix-auth: Remix auth
+  remix-recap: Remix recap
+  studiepraktik-2024: Studiepraktik 2024
+  studiepraktik-2025: Studiepraktik 2025
+  studiepraktik-2026: Studiepraktik 2026
+  supabase: Supabase
+  ux-ui-principper: UX/UI-principper
+  web-app: Web App
+  wu-bachelor-cafe-e23: WU bachelor-café E23
+
+# Repos, som studerende starter fra (GitHub-templates).
+starters:
+  - { repo: post-app-supabase-template, for: "Supabase · RACE 10" }
+  - { repo: react-supabase-products-template, for: "Supabase · RACE 9" }
+  - { repo: react-router-spa, for: "Supabase · RACE 11 og projekter" }
+  - { repo: react-router-supabase, for: "React Router + Supabase-projekter" }
+  - { repo: mellemrum, for: "MDU · Case 1" }
+  - { repo: webcam-ui, for: "Gesture-øvelser" }
+  - { repo: webcam-controlled-game, for: "Air Juggler V2" }
+  - { repo: js-movie-app-template, for: "Movie App" }
+  - { repo: project-template, for: "Vanilla JS-projekter" }
+  - { repo: react-vite-spa, for: "React SPA og Firebase-opgaven" }
+  - { repo: post-app-with-firebase-template, for: "Firebase-opgaven" }
+  - { repo: next-post-app-2025, for: "Next.js-opgaverne" }
+  - { repo: username.github.io, for: "Portfolio" }
