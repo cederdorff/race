@@ -312,6 +312,10 @@ function transform(p) {
         const at = start + open + 2 + lead.length;
         edits.push([at, at + rawUrl.length, next.includes(' ') || next.includes(')') ? `<${next}>` : next]);
       }
+    } else if (node.type === 'code' && node.lang === 'mermaid') {
+      // Mermaid-diagrammer tegnes i browseren (se head-scriptet i astro.config.mjs).
+      const escaped = node.value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      edits.push([start, end, `<pre class="mermaid">\n${escaped}\n</pre>`]);
     } else if (node.type === 'definition') {
       const idx = src.indexOf(node.url);
       const next = resolveUrl(node.url, ctx);

@@ -259,6 +259,16 @@ a.chip:hover {
 	display: none !important;
 }
 
+/* Mermaid-diagrammer */
+.sl-markdown-content pre.mermaid {
+	padding: 1rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.75rem;
+	background: transparent;
+	text-align: center;
+	overflow-x: auto;
+}
+
 /* Tabeller i forløbsoversigter må gerne fylde hele bredden. */
 .sl-markdown-content table {
 	display: table;
